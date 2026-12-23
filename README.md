@@ -1,57 +1,66 @@
 # OVOS Dialog Normalizer
+<!-- agent-hint
+covers: what the plugin does, install, configuration, one example, links into docs/.
+source: ovos_dialog_normalizer_plugin/__init__.py, pyproject.toml, test/test_transform.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-A dialog transformer plugin for OpenVoiceOS (OVOS).
-
-This plugin rewrites the written forms in a dialog into the words a speaker says, before the text goes to the text-to-speech (TTS) engine. A TTS engine reads letters, so `14:30`, `2,50 €` and `Dr.` must become words first.
-
-## Examples
-
-The plugin reads the language from the session of each dialog.
-
-| Session language | Dialog | Text that goes to the TTS engine |
-| --- | --- | --- |
-| `pt-PT` | `O Dr. Silva pagou 2,50 € às 14:30.` | `O Doutor Silva pagou dois euros e cinquenta cêntimos às catorze e trinta.` |
-| `en-US` | `I'm sure it's 5 km, not 12/03/2024.` | `I'm sure it's five kilometers, not December third twenty twenty-four.` |
-| `en-GB` | `We met on 12/03/2024.` | `We met on the twelfth of March twenty twenty-four.` |
-| `fr-BE` | `Il a 70 ans.` | `Il a septante ans.` |
-
-## How the plugin reads a dialog
-
-The plugin gives the dialog and the full language tag of the session, such as `pt-BR` or `en-GB`, to [text2spoken](https://github.com/TigreGotico/text2spoken). text2spoken reads numbers, dates, times, money, units, symbols and abbreviations. The full tag selects the variety: `en-US` reads `12/03/2024` as December third, and `en-GB` reads it as the twelfth of March.
-
-Contractions such as `I'm` and `can't` stay as written, because a speaker says them as written.
-
-If text2spoken fails on a dialog, the plugin logs a warning and sends the dialog to the TTS engine without changes.
-
-## Languages
-
-In a language with a text2spoken language file, text2spoken reads all the written forms above. The [text2spoken coverage page](https://github.com/TigreGotico/text2spoken/blob/dev/docs/coverage.md) lists the languages that have a language file.
-
-In a language with no text2spoken language file, text2spoken reads only cardinal numbers, through the CLDR number rules. Other written forms stay as written. For example, in `gl-ES` text2spoken reads `Teño 3 gatos.` as `Teño tres gatos.`, but `Son as 14:30.` stays as written. To add a language, contribute a language file to text2spoken.
+A dialog transformer plugin for [OpenVoiceOS](https://openvoiceos.org) (OVOS). It rewrites the written forms in a dialog into the words a speaker says, before the text goes to the text-to-speech (TTS) engine. For example, in `pt-PT` the engine gets `catorze e trinta` for `14:30`, and `Doutor` for `Dr.`. [text2spoken](https://github.com/TigreGotico/text2spoken) does the reading, in the language of the session.
 
 ## Install
 
-The plugin needs Python 3.11 or later. text2spoken publishes alpha releases, so pip needs the `--pre` option:
+Run this command in the environment that runs `ovos-audio`:
 
 ```bash
-pip install --pre ovos-dialog-normalizer-plugin
+uv pip install --prerelease=allow ovos-dialog-normalizer-plugin
 ```
 
-To install from a source checkout, run this command in the checkout:
-
-```bash
-pip install --pre .
-```
+The release that uses text2spoken is a prerelease, and text2spoken publishes only prereleases, so the command needs `--prerelease=allow`. For an `ovos-audio` 1.x environment, read [the version bound](docs/ovos-audio.md#ovos-audio-releases) first.
 
 ## Configuration
 
-Add an entry under `"dialog_transformers"` in your `mycroft.conf` to enable the plugin.
+An entry in `mycroft.conf` enables the plugin. Then restart `ovos-audio`.
 
 ```json
-"dialog_transformers": {
+{
+  "dialog_transformers": {
     "ovos-dialog-normalizer-plugin": {}
+  }
 }
 ```
+
+The plugin reads no key of its own. The dialog transformer loader reads these keys:
+
+| Key | Where it goes | Default | Effect |
+| --- | --- | --- | --- |
+| `active` | in the plugin entry | `true` | `false` keeps the plugin unloaded. |
+| `blacklisted_skills` | in `dialog_transformers` | `["skill-ovos-icanhazdadjokes.openvoiceos"]` | No dialog transformer changes the dialogs of these skills. Your list replaces the default list. |
+| `order` | in `dialog_transformers` | not set | The run order of the dialog transformers. See [run order](docs/ovos-audio.md#run-order). |
+
+## Example
+
+This Python code calls the plugin without `ovos-audio`:
+
+```python
+from ovos_bus_client.session import Session
+from ovos_dialog_normalizer_plugin import DialogNormalizerTransformer
+
+plugin = DialogNormalizerTransformer()
+context = {"session": Session("test", lang="pt-PT").serialize()}
+dialog, context = plugin.transform("O Dr. Silva pagou 2,50 € às 14:30.", context)
+print(dialog)
+# O Doutor Silva pagou dois euros e cinquenta cêntimos às catorze e trinta.
+```
+
+## Documentation
+
+| Page | What you get there |
+| --- | --- |
+| [What the plugin reads](docs/reading.md) | Example readings, the language rules and the limits. |
+| [Where the plugin runs](docs/ovos-audio.md) | Which dialogs reach the plugin, the session language and the run order. |
+| [Dialog transformers](https://openvoiceos.github.io/beta-technical-manual/dialog-transformers/) | The page of the OVOS technical manual on this type of plugin. |
 
 ## Related projects
 
@@ -69,3 +78,7 @@ Pull requests are welcome. Run the tests with `pytest test`.
 <img src="img.png" width="128"/>
 
 > This plugin was funded by the Ministerio para la Transformación Digital y de la Función Pública and Plan de Recuperación, Transformación y Resiliencia. It was funded by the EU, NextGenerationEU, within the framework of the project [ILENIA](https://proyectoilenia.es), reference 2022/TL22/00215337.
+
+## License
+
+MIT, as `pyproject.toml` declares.
