@@ -49,7 +49,7 @@ With a lower number first, a transformer with a priority above 5 runs after this
 }
 ```
 
-In `ovos-audio` 2.1.1a2 and later, the `order` list also enables each plugin that it names, so a plugin needs no entry of its own. An entry with `active` set to `false` still keeps the plugin unloaded. A dialog transformer that is not in the list does not run. Before 2.1.1a2, each plugin needs its own entry in `dialog_transformers`, so this example enables no plugin. The first name in this example is the dialog transformer of [ovos-openai-plugin](https://github.com/OpenVoiceOS/ovos-openai-plugin), which needs its own settings.
+In `ovos-audio` 2.1.1a2 and later, the `order` list also enables each plugin that it names. Such a plugin needs no entry of its own. An entry with `active` set to `false` still keeps the plugin unloaded. A dialog transformer that is not in the list does not run. Before 2.1.1a2, each plugin needs its own entry in `dialog_transformers`, so this example enables no plugin. The first name in this example is the dialog transformer of [ovos-openai-plugin](https://github.com/OpenVoiceOS/ovos-openai-plugin), which needs its own settings.
 
 ## ovos-audio releases
 
