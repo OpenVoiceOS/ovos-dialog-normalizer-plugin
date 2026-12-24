@@ -19,12 +19,12 @@
 uv venv
 uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]"
 .venv/bin/pytest test -v
-ruff check .
+uvx ruff check .
 python3 docs/check_examples.py
 ```
 
 - `build-tests.yml` runs the `test` directory with the `test` extra.
-- `lint.yml` runs `ruff check`. Its result does not block a merge.
+- `lint.yml` runs `ruff check` and actionlint. A ruff finding does not fail the job. An actionlint finding in `.github/workflows/` fails it.
 - `opm-check.yml` checks the plugin entry point.
 - `license_check.yml` and `pip_audit.yml` check the dependencies.
 - `repo-health.yml` checks the required files.

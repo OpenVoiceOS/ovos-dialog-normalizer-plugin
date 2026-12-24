@@ -49,15 +49,17 @@ With a lower number first, a transformer with a priority above 5 runs after this
 }
 ```
 
-A plugin in the `order` list is enabled without its own entry. A dialog transformer that is not in the list does not run. The first name in this example is the dialog transformer of [ovos-openai-plugin](https://github.com/OpenVoiceOS/ovos-openai-plugin), which needs its own settings.
+In `ovos-audio` 2.1.1a2 and later, the `order` list also enables each plugin that it names, so a plugin needs no entry of its own. An entry with `active` set to `false` still keeps the plugin unloaded. A dialog transformer that is not in the list does not run. Before 2.1.1a2, each plugin needs its own entry in `dialog_transformers`, so this example enables no plugin. The first name in this example is the dialog transformer of [ovos-openai-plugin](https://github.com/OpenVoiceOS/ovos-openai-plugin), which needs its own settings.
 
 ## ovos-audio releases
 
-This plugin needs `ovos-plugin-manager` 2.10.0a1 or later. `ovos-audio` 1.x needs `ovos-plugin-manager` below 3.0.0, and the resolver can select a higher one. In an `ovos-audio` 1.x environment, add the bound to the install command:
+This plugin needs `ovos-plugin-manager` 2.10.0a1 or later. `ovos-audio` from 1.1.0 to 2.2.8a3 needs `ovos-plugin-manager` below 3.0.0, and the resolver can select a higher one. With an `ovos-audio` 2.x release before 2.2.9a1, upgrade `ovos-audio` to 2.2.9a1 or later. With `ovos-audio` 1.1.0 or a later 1.x release, add the bound to the install command:
 
 ```bash
 uv pip install --prerelease=allow ovos-dialog-normalizer-plugin "ovos-plugin-manager<3.0.0"
 ```
+
+A stable `ovos-audio` release before 1.1.0 needs `ovos-plugin-manager` below 2.0.0, so this plugin does not install next to it.
 
 ---
 [← What the plugin reads](reading.md) · [Home](index.md)

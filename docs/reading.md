@@ -46,7 +46,7 @@ The forms that text2spoken reads differ by language. A form is a type of written
 python3 -c "from text2spoken import supports; print(sorted(f.value for f in supports('pt-PT').forms))"
 ```
 
-A language with no language file in text2spoken reads fewer forms. See [a language with no file](https://github.com/TigreGotico/text2spoken/blob/dev/docs/how-it-reads.md#a-language-with-no-file).
+A language with no language file in text2spoken reads at most cardinal numbers and decimals, and its other written forms stay as written. See [a language with no file](https://github.com/TigreGotico/text2spoken/blob/dev/docs/how-it-reads.md#a-language-with-no-file).
 
 The plugin gives no parameters to text2spoken, so the defaults of text2spoken apply. The configuration of the plugin cannot change them. [The forms](https://github.com/TigreGotico/text2spoken/blob/dev/docs/how-it-reads.md#the-forms) shows which forms are off by default.
 

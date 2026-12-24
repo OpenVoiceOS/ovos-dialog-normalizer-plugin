@@ -17,7 +17,7 @@ Run this command in the environment that runs `ovos-audio`:
 uv pip install --prerelease=allow ovos-dialog-normalizer-plugin
 ```
 
-The release that uses text2spoken is a prerelease, and text2spoken publishes only prereleases, so the command needs `--prerelease=allow`. For an `ovos-audio` 1.x environment, read [the version bound](docs/ovos-audio.md#ovos-audio-releases) first.
+The release that uses text2spoken is a prerelease, and text2spoken publishes only prereleases, so the command needs `--prerelease=allow`. For an `ovos-audio` release before 2.2.9a1, read [the version bound](docs/ovos-audio.md#ovos-audio-releases) first.
 
 ## Configuration
 
