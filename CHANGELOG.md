@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0a2](https://github.com/OpenVoiceOS/ovos-dialog-normalizer-plugin/tree/0.1.0a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-dialog-normalizer-plugin/compare/0.1.0a1...0.1.0a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#23](https://github.com/OpenVoiceOS/ovos-dialog-normalizer-plugin/pull/23) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.0a1](https://github.com/OpenVoiceOS/ovos-dialog-normalizer-plugin/tree/0.1.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-dialog-normalizer-plugin/compare/0.0.3a2...0.1.0a1)
